@@ -50,7 +50,7 @@ nav{background:#EDEBE5;border-right:1px solid var(--line);overflow:auto;display:
 .persona small{display:block;color:inherit;opacity:.75;font-size:13px}
 </style>
 <nav id="nav"><div class="tabs" role="tablist"><button role="tab" data-t="struct"></button><button role="tab" data-t="prod"></button><button role="tab" data-t="pers"></button></div>
-<div class="pane" id="pane"></div><div class="ver">Version 2026-12-18 22:14</div></nav>
+<div class="pane" id="pane"></div><div class="ver">Version 2026-12-18 22:16</div></nav>
 
 <style>
 main{overflow:auto;padding:28px 32px 24px;position:relative;box-sizing:border-box}
@@ -91,7 +91,7 @@ main h1{font-size:clamp(26px,2.6vw,40px)}
 .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}.tl>div{background:var(--card);border-radius:10px;padding:14px;border-left:5px solid var(--det)}.tl p{margin:6px 0 0;font-size:14.5px}
 ul.ck{list-style:none;padding:0}ul.ck li{margin:6px 0}ul.ck input{margin-right:6px;accent-color:var(--red)}
 @media(max-width:900px){.stats,.lev{grid-template-columns:repeat(2,minmax(0,1fr))}.stages,.tl{grid-template-columns:1fr}}
-.matrix{display:grid;grid-template-columns:minmax(150px,1.05fr) repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}.matrix .impl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:8px;outline:2px dashed #9AA3AE;outline-offset:7px;border-radius:10px;margin:14px 0 8px}.matrix .lane.det{background:var(--det);color:#fff;border:0}.matrix .cell.det{border:2px solid var(--det)}.matrix .cstrip.det{background:var(--c);border:0;opacity:.35}
+.matrix{display:grid;grid-template-columns:minmax(150px,1.05fr) repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}.matrix .cell{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:14 6 6;overflow-wrap:break-word}.matrix .lt b{font-size:15px;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:12 5 5}.matrix .impl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:8px;outline:2px dashed #9AA3AE;outline-offset:7px;border-radius:10px;margin:14px 0 8px}.matrix .lane.det{background:var(--det);color:#fff;border:0}.matrix .cell.det{border:2px solid var(--det)}.matrix .cstrip.det{background:var(--c);border:0;opacity:.35}
 .ph{border-bottom:3px solid var(--ink);padding:0 4px 8px}.matrix .ph:has(.v){background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 14px}.matrix .ph:has(.v) b{font-size:17px}.matrix .ph:has(.v) .v{color:#E39B00;display:block;margin:3px 0 6px}.matrix .ph:has(.v) ul{color:#fff;opacity:.9;margin:0;line-height:1.45}
 .ph b{display:block;font-size:15px}.ph .v{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.08em}
 .ph ul{margin:4px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
@@ -221,7 +221,7 @@ const ICONS={apps:SV('<rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5
   fw:SV('<circle cx="5.5" cy="6" r="3.25"/><circle cx="10.5" cy="6" r="3.25"/><circle cx="8" cy="10.25" r="3.25"/>'),
   ai:SV('<rect x="4" y="4" width="8" height="8" rx="1.5"/><path d="M6.5 6.5h3v3h-3z"/><path d="M6 1.75V4M10 1.75V4M6 12v2.25M10 12v2.25M1.75 6H4M1.75 10H4M12 6h2.25M12 10h2.25"/>')};
 const COL={org:'var(--org)',cfg:'var(--cfg)',dev:'var(--dev)',plt:'var(--plt)',det:'var(--det)'};
-let openL=new Set(),kpiOn=false,startSel=false,exK=0,ex=null,exT=null,sammSel=null,rhOn=false,aiOpen=false,lang='en',tab='struct',selP=new Set(),persona=null,view='start',focusRh=null;
+let openL=new Set(['det','org','cfg','dev','plt']),kpiOn=false,startSel=false,exK=0,ex=null,exT=null,sammSel=null,rhOn=false,aiOpen=false,lang='en',tab='struct',selP=new Set(),persona=null,view='start',focusRh=null;
 try{lang=localStorage.getItem('silLang')||'en';}catch(e){}
 const EXS=()=>DATA[lang].examples[exK],D=()=>DATA[lang],U=()=>CFG.ui[lang];
 const laneName=id=>D().lanes.find(l=>l.id===id).name;
