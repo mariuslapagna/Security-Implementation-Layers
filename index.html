@@ -50,7 +50,7 @@ nav{background:#EDEBE5;border-right:1px solid var(--line);overflow:auto;display:
 .persona small{display:block;color:inherit;opacity:.75;font-size:13px}
 </style>
 <nav id="nav"><div class="tabs" role="tablist"><button role="tab" data-t="struct"></button><button role="tab" data-t="prod"></button><button role="tab" data-t="pers"></button></div>
-<div class="pane" id="pane"></div><div class="ver">Version 2026-12-18 22:13</div></nav>
+<div class="pane" id="pane"></div><div class="ver">Version 2026-12-18 22:14</div></nav>
 
 <style>
 main{overflow:auto;padding:28px 32px 24px;position:relative;box-sizing:border-box}
@@ -246,11 +246,10 @@ function renderNav(){
   const p=$('#pane');
   if(tab==='struct'){
     const a=(h,t,dot,ic)=>`<a href="#${h}" class="${view===h?'cur':''}">${dot?`<span class="dot" style="background:${COL[dot]}"></span>`:''}${ic?`<span class="ico">${ICONS[ic]}</span>`:''}${esc(t)}</a>`;
-    let h=`<div class="tree">${rhOn?a('acct',D().acct.nav,null,'acct'):''}${a('pace',u.pace)}${a('steps',D().steps5.nav)}${a('start',u.start)}<div class="grp">${esc(u.layers)}</div>`;
+    let h=`<div class="tree">${rhOn?a('acct',D().acct.nav,null,'acct'):''}${a('pace',u.pace)}${a('steps',D().steps5.nav)}${a('start',u.start)}<div class="grp">${esc(u.layers)}</div>`+a('det',laneName('det'),'det')+`<div class="navsep"></div>`;
     for(const l of ['org','cfg','dev','plt']){
       h+=a(l,laneName(l),l);
     }
-    h+=`<div class="navsep"></div>`+a('det',laneName('det'),'det');
     h+=`<div class="grp">${esc(u.crossing)}</div>${a('apps',u.apps,null,'apps')}${a('ctr',u.ctr,null,'ctr')}${a('ai',u.ai,null,'ai')}<div class="grp">${esc(u.appendix)}</div>${a('wo',D().startHere.nav,null,'wo')}${a('aiuse',u.aiuse,null,'aiuse')}${a('isolation',u.iso,null,'iso')}${a('fw',D().fw2.nav,null,'fw')}</div>`;
     p.innerHTML=h;
     const s0=p.querySelector('.tree > a[href="#start"]:not([data-lane])');if(s0)s0.onclick=()=>{selP.clear();persona=null;sammSel=null;aiOpen=false;startSel=false;stopEx();if(view==='start')refresh();};
