@@ -50,7 +50,7 @@ nav{background:#EDEBE5;border-right:1px solid var(--line);overflow:auto;display:
 .persona small{display:block;color:inherit;opacity:.75;font-size:13px}
 </style>
 <nav id="nav"><div class="tabs" role="tablist"><button role="tab" data-t="struct"></button><button role="tab" data-t="prod"></button><button role="tab" data-t="pers"></button></div>
-<div class="pane" id="pane"></div><div class="ver">Version 2026-12-18 22:10</div></nav>
+<div class="pane" id="pane"></div><div class="ver">Version 2026-12-18 22:13</div></nav>
 
 <style>
 main{overflow:auto;padding:28px 32px 24px;position:relative;box-sizing:border-box}
@@ -91,7 +91,7 @@ main h1{font-size:clamp(26px,2.6vw,40px)}
 .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}.tl>div{background:var(--card);border-radius:10px;padding:14px;border-left:5px solid var(--det)}.tl p{margin:6px 0 0;font-size:14.5px}
 ul.ck{list-style:none;padding:0}ul.ck li{margin:6px 0}ul.ck input{margin-right:6px;accent-color:var(--red)}
 @media(max-width:900px){.stats,.lev{grid-template-columns:repeat(2,minmax(0,1fr))}.stages,.tl{grid-template-columns:1fr}}
-.matrix{display:grid;grid-template-columns:minmax(150px,1.05fr) repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.matrix{display:grid;grid-template-columns:minmax(150px,1.05fr) repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}.matrix .impl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:8px;outline:2px dashed #9AA3AE;outline-offset:7px;border-radius:10px;margin:14px 0 8px}.matrix .lane.det{background:var(--det);color:#fff;border:0}.matrix .cell.det{border:2px solid var(--det)}.matrix .cstrip.det{background:var(--c);border:0;opacity:.35}
 .ph{border-bottom:3px solid var(--ink);padding:0 4px 8px}.matrix .ph:has(.v){background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 14px}.matrix .ph:has(.v) b{font-size:17px}.matrix .ph:has(.v) .v{color:#E39B00;display:block;margin:3px 0 6px}.matrix .ph:has(.v) ul{color:#fff;opacity:.9;margin:0;line-height:1.45}
 .ph b{display:block;font-size:15px}.ph .v{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.08em}
 .ph ul{margin:4px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
@@ -298,13 +298,16 @@ function vStart(){
   if(!(ex!==null&&!selP.size&&!persona&&!startSel&&!sammSel))h+=markBar();
   if(ex!==null){const st=E.steps[ex],[l,si]=st[0].split('-');h+=`<div class="exhead"><b>${esc(E.h)}</b> ${esc(E.lead)} <a href="${E.url}" target="_blank" rel="noopener">${esc(E.src)} ↗</a></div><div class="expanel"><span class="exn">${ex+1}</span><div class="ext"><small>${esc(laneName(l))} · ${esc(d.ov.phases[+si])}${st[2]?` <a class="exai" href="#aiuse">${esc(U().aiShort)} ›</a>`:''}</small>${esc(st[1])}</div><div class="exc"><button id="exPrev" ${ex===0?'disabled':''}>‹ ${esc(U().exPrev)}</button><button id="exNext" ${ex===E.steps.length-1?'disabled':''}>${esc(U().exNext)} ›</button></div></div>`;}
   h+=`<div class="mwrap"><div class="matrix ${active()?'dim':''}"><div class="corner"><button class="tbtn" id="lnAll">${allOpen?'▴ '+esc(U().colAll):'▾ '+esc(U().expAll)}</button></div>`+d.ov.phases.map((p,i)=>`<div class="ph"><b>${esc(p)}</b><span class="v">${esc(lp.steps[i].verb)}</span><ul>${lp.steps[i].lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-  for(const L of d.lanes){
+  const LO=[...d.lanes.filter(x=>x.id==='det'),...d.lanes.filter(x=>x.id!=='det')];let implOpen=false;
+  for(const L of LO){
     const det=L.id==='det';
+    if(!det&&!implOpen){h+=`<div class="impl">`;implOpen=true;}
     const forced=active()&&L.cells.some((c,s)=>m.has(L.id+'-'+s)),op=openL.has(L.id)||forced;
     h+=`<div class="lane ${det?'det':''} ${op?'':'col'}" style="background:${det?'':COL[L.id]}"><button class="lt" data-tl="${L.id}" aria-expanded="${op}" ${forced?'disabled':''}><span class="chev">${op?'▾':'▸'}</span><span><b>${esc(L.name)}</b><small>${esc(L.tag)}</small></span></button><a class="lgo" href="#${L.id}" title="${esc(U().toLayer)}">›</a></div>`;
     if(!op){h+=L.cells.map((c,s)=>`<button class="cstrip ${det?'det':''}" style="--c:${COL[L.id]}" data-tl="${L.id}" aria-label="${esc(c)}"></button>`).join('');continue;}
     h+=L.cells.map((c,s)=>{const k=L.id+'-'+s;const xi=ex!==null?E.steps.findIndex(x=>x[0]===k):-1;const badge=xi>=0&&xi<=ex?`<span class="exb ${xi===ex?'cur':''}">${xi+1}</span>`:'';const sh=startSel&&d.startHere.cells.includes(k)?`<span class="exb lev">★</span>`:'';return `<button class="cell ${det?'det':''} ${m.has(k)?'hl':''} ${xi===ex&&ex!==null?'excur':''}" style="--c:${COL[L.id]}" data-cell="${k}">${badge}${sh}${det?`<span class="dtx">${esc(c)}</span>`:esc(c)}${det?`<span class="kin"><span class="kih">${esc(K.lane)}</span>${K.steps[s].map(y=>`<span class="kil">${esc(y)}</span>`).join('')}</span>`:''}</button>`;}).join('');
   }
+  if(implOpen)h+=`</div>`;
   h+=`</div>${ex!==null?'<svg class="expath"></svg>':''}</div>`;
   if(false){const A=d.aiuse;h+=`<div class="aiPanel"><p class="eyebrow">${esc(U().aiBtn)}</p><h2 class="sec">${esc(A.h)}</h2><p class="lead">${esc(A.lead)}</p><div class="cards3">${A.cards.map(c=>`<div class="card" style="--c:var(--red)"><span class="p">${esc(c.ph)}</span><h3>${esc(c.h)}</h3><ul>${c.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="font-size:13px;color:var(--mut);margin:10px 0 0">${esc(c.opt)}</p></div>`).join('')}</div><p class="note" style="margin-top:14px">${esc(A.note)} <a href="#aiuse">${esc(U().aiMore)} ›</a></p></div>`;}
   if(selP.size){
