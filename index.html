@@ -50,7 +50,7 @@ nav{background:#EDEBE5;border-right:1px solid var(--line);overflow:auto;display:
 .persona small{display:block;color:inherit;opacity:.75;font-size:13px}
 </style>
 <nav id="nav"><div class="tabs" role="tablist"><button role="tab" data-t="struct"></button><button role="tab" data-t="prod"></button><button role="tab" data-t="pers"></button></div>
-<div class="pane" id="pane"></div><div class="ver">Version 2026-12-19 14:03</div></nav>
+<div class="pane" id="pane"></div><div class="ver">Version 2026-12-19 14:05</div></nav>
 
 <style>
 main{overflow:auto;padding:28px 32px 24px;position:relative;box-sizing:border-box}
@@ -387,8 +387,8 @@ function vLayer(id){
   g+=sec(u.stepDetail,null,'det')+S5.map(i=>{const st=L.steps[i];return `<div class="lc ldet k-det ${m.has(id+'-'+i)?'hl':''}"><span class="lcell">${esc(lane.cells[i])}</span><h3>${esc(st.h)}</h3><ul>${st.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;}).join('');
   g+=sec(u.impl,null,'impl')+S5.map(i=>{const b=L.blocks[i];return `<div class="lc k-impl"><dl><dt>${esc(u.fn)}</dt><dd>${esc(b.fn)}</dd><dt>${esc(u.std)}</dt><dd>${esc(b.std)}</dd><dt>${esc(u.oss)}</dt><dd><i>${esc(b.oss)}</i></dd></dl></div>`;}).join('');
   g+=sec(K.h,null,'kpi')+S5.map(i=>`<div class="lc k-kpi"><ul>${K.steps[i].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-  g+=sec('OWASP SAMM Streams',null,'samm')+S5.map(i=>{const r=strm(id+'-'+i);return `<div class="lc k-samm">${r.length?`<ul class="lsm">${r.map(([p,j])=>`<li><a href="${p.surl[j]}" target="_blank" rel="noopener">${esc(p.streams[j])} ↗</a><small>${esc(p.name)}</small></li>`).join('')}</ul>`:'<span class="lnone">–</span>'}</div>`;}).join('');
   if(rhOn){g+=sec(u.rh,'rh','rh')+S5.map(i=>{const r=L.dd.rows[i],ps=d.cellProducts[id+'-'+i]||[];return `<div class="lc k-rh">${r.slice(1).map((c,ci)=>`<div class="rhc ${selP.size&&[...selP].some(p=>rx(p).test(c))?'hl':''}"><b>${esc(L.dd.hdr[ci+1])}</b>${linkify(c)}</div>`).join('')}${ps.length?`<div class="chips">${ps.map(p=>{const Lk=(CFG.links[p]||[])[0];return Lk?`<a class="chip ${selP.has(p)?'on':''}" href="${Lk.url}" target="_blank" rel="noopener">${esc(prodLabel(p))} ↗</a>`:`<span class="chip ${selP.has(p)?'on':''}">${esc(prodLabel(p))}</span>`;}).join('')}</div>`:''}</div>`;}).join('');}
+  g+=sec('OWASP SAMM Streams',null,'samm')+S5.map(i=>{const r=strm(id+'-'+i);return `<div class="lc k-samm">${r.length?`<ul class="lsm">${r.map(([p,j])=>`<li><a href="${p.surl[j]}" target="_blank" rel="noopener">${esc(p.streams[j])} ↗</a><small>${esc(p.name)}</small></li>`).join('')}</ul>`:'<span class="lnone">–</span>'}</div>`;}).join('');
   g+=`</div>`;
   h+=`<div class="lgw">${g}</div>`;
   if(id==='det')h+=vTL();
