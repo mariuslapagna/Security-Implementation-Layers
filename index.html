@@ -12,6 +12,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rhh{color:#EE0000!important}.rhb{border:1px solid #EE0000!important}.lsec[data-k=rh],.lsec[data-k=rh] .lsa{color:#EE0000}.lsec[data-k=rh]{border-bottom-color:#EE0000!important}.lc.k-rh{border:1px solid #EE0000}.sk.rhb,.wkrh.rhb{border-radius:6px;padding:6px 8px}
 </style></head><body>
 
 <style>
@@ -50,7 +51,7 @@ nav{background:#EDEBE5;border-right:1px solid var(--line);overflow:auto;display:
 .persona small{display:block;color:inherit;opacity:.75;font-size:13px}
 </style>
 <nav id="nav"><div class="tabs" role="tablist"><button role="tab" data-t="struct"></button><button role="tab" data-t="prod"></button><button role="tab" data-t="pers"></button></div>
-<div class="pane" id="pane"></div><div class="ver">Version 2026-12-19 18:23</div></nav>
+<div class="pane" id="pane"></div><div class="ver">Version 2026-12-19 18:28</div></nav>
 
 <style>
 main{overflow:auto;padding:28px 32px 24px;position:relative;box-sizing:border-box}
@@ -428,11 +429,11 @@ let wkI={};
 function vWalk(S){const W=S.walk,u=D().walkUi;if(!W)return '';const k=W.cve,i=wkI[k]||0,ph=D().ov.phases,st=W.steps[i];
   return `<div class="wk" id="wk"><p class="eyebrow">${esc(u.h)}</p><h2 class="wkh">${esc(W.cve)} <span>${esc(W.name)}</span></h2><p class="wkl">${esc(W.lead)} <a href="${W.url}" target="_blank" rel="noopener">${esc(u.src)}: ${esc(W.srcName)} ↗</a>${rhOn&&W.rhUrl?` · <a href="${W.rhUrl}" target="_blank" rel="noopener">${esc(u.rhRef)} ↗</a>`:''}</p>
   <div class="wktabs">${W.steps.map((x,n)=>`<button class="wkt${n===i?' on':''}" onclick="wkGo('${k}',${n})"><b>${esc(ph[n])}</b><span>${esc(D().loop.steps[n].verb)}</span></button>`).join('')}</div>
-  <div class="wkp" style="--c:${COL[st[0]]}"><span class="wkln" style="background:${COL[st[0]]}">${esc(laneName(st[0]))}</span><p>${esc(st[1])}</p>${rhOn&&st[2]?`<p class="wkrh"><b>Red Hat</b> ${linkify(st[2])}</p>`:''}<div class="wknav"><button ${i===0?'disabled':''} onclick="wkGo('${k}',${i-1})">‹ ${esc(u.prev)}</button><span>${esc(u.step)} ${i+1} / 5</span><button ${i===4?'disabled':''} onclick="wkGo('${k}',${i+1})">${esc(u.next)} ›</button></div></div></div>`;}
+  <div class="wkp" style="--c:${COL[st[0]]}"><span class="wkln" style="background:${COL[st[0]]}">${esc(laneName(st[0]))}</span><p>${esc(st[1])}</p>${rhOn&&st[2]?`<p class="wkrh rhb"><b class="rhh">Red Hat</b> ${linkify(st[2])}</p>`:''}<div class="wknav"><button ${i===0?'disabled':''} onclick="wkGo('${k}',${i-1})">‹ ${esc(u.prev)}</button><span>${esc(u.step)} ${i+1} / 5</span><button ${i===4?'disabled':''} onclick="wkGo('${k}',${i+1})">${esc(u.next)} ›</button></div></div></div>`;}
 function wkGo(k,n){wkI[k]=n;const v=view,S=D()[v];const el=document.getElementById('wk');if(!el||!S)return;const t=document.createElement('div');t.innerHTML=vWalk(S);el.replaceWith(t.firstElementChild);}
 function vStack(S){const u=U();const lab=(k,v)=>v?`<p class="sk"><span>${esc(k)}</span>${esc(v)}</p>`:'';
   return `<p class="eyebrow">${esc(S.eyebrow)}</p><h1>${esc(S.h)}</h1><p class="lead">${esc(S.lead)}</p><div class="stack${selP.size?' dim':''}">${S.rows.map(r=>{const hit=selP.size&&[...selP].some(p=>rx(p).test(r.rh));
-  return `<div class="srow${r.lane==='det'?' det':''}${hit?' hl':''}" style="--c:${COL[r.lane]}"><div class="lane ${r.lane==='det'?'det':''}" style="${r.lane==='det'?'':'background:'+COL[r.lane]}"><b>${esc(laneName(r.lane))}</b></div><div class="sc"><h3>${esc(r.h)}</h3><ul class="${r.st?'stl':''}">${r.li.map((x,i)=>`<li>${r.st?`<span class="stp" title="${esc(D().ov.phases[r.st[i]-1])}">${r.st[i]}</span>`:''}${esc(x)}</li>`).join('')}</ul></div><div class="ss">${lab(u.stds,r.std)}${lab(u.oss,r.oss)}${rhOn&&r.rh?`<p class="sk"><span>${esc(u.rhEx)}</span>${linkify(r.rh)}</p>`:''}</div></div>`}).join('')}</div><p class="note">${esc(S.note)}</p>${S.see?`<p class="note">${esc(S.see[1])} <a href="#${S.see[0]}">${esc(viewTitle(S.see[0]))} ›</a></p>`:''}`+vWalk(S)+guide(S.guide);}
+  return `<div class="srow${r.lane==='det'?' det':''}${hit?' hl':''}" style="--c:${COL[r.lane]}"><div class="lane ${r.lane==='det'?'det':''}" style="${r.lane==='det'?'':'background:'+COL[r.lane]}"><b>${esc(laneName(r.lane))}</b></div><div class="sc"><h3>${esc(r.h)}</h3><ul class="${r.st?'stl':''}">${r.li.map((x,i)=>`<li>${r.st?`<span class="stp" title="${esc(D().ov.phases[r.st[i]-1])}">${r.st[i]}</span>`:''}${esc(x)}</li>`).join('')}</ul></div><div class="ss">${lab(u.stds,r.std)}${lab(u.oss,r.oss)}${rhOn&&r.rh?`<p class="sk rhb"><span class="rhh">${esc(u.rhEx)}</span>${linkify(r.rh)}</p>`:''}</div></div>`}).join('')}</div><p class="note">${esc(S.note)}</p>${S.see?`<p class="note">${esc(S.see[1])} <a href="#${S.see[0]}">${esc(viewTitle(S.see[0]))} ›</a></p>`:''}`+vWalk(S)+guide(S.guide);}
 function vCsf(T){const lanes=['org','cfg','dev','plt'],CI={org:1,cfg:2,dev:3,plt:4};const fn=T.rows.map(r=>r[0]);
   const cell=(c,l)=>`<div class="cell ${l==='det'?'det':''}${selP.size&&[...selP].some(p=>rx(p).test(c))?' hl':''}" style="--c:${COL[l]};padding-bottom:12px">${esc(c)}</div>`;
   let h=`<p class="eyebrow">${esc(T.eyebrow)}</p><h1>${esc(T.h)}</h1><p class="lead">${esc(T.lead)}</p><div class="matrix csfm"><div></div>${fn.map(f=>`<div class="ph"><b>${esc(f)}</b></div>`).join('')}`;
@@ -450,7 +451,7 @@ function openPractice(pid){const S=D().samm,u=S.ui,p=S.practices.find(x=>x.id===
   h+=`<h3>${esc(u.streams)}</h3><div class="box"><ul>${p.streams.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`;
   h+=`<h3>${esc(u.inModel)}</h3><div class="box">${p.cells.length?`<ul>${p.cells.map(k=>{const[l,s]=k.split('-');const L=d.lanes.find(x=>x.id===l);return `<li><b>${esc(L.name)}, ${esc(d.ov.phases[+s])}:</b> ${esc(L.cells[+s])}</li>`;}).join('')}</ul><button class="mk" id="mk">${esc(u.mark)}</button>`:esc(u.noCells)}</div>`;
   if(p.open)h+=`<h3>${esc(u.open)}</h3><div class="box">${esc(p.open)}</div>`;
-  if(rhOn&&p.rh)h+=`<h3>${esc(u.rh)}</h3><div class="box">${esc(p.rh)}</div>`;
+  if(rhOn&&p.rh)h+=`<h3 class="rhh">${esc(u.rh)}</h3><div class="box rhb">${esc(p.rh)}</div>`;
   h+=`<div class="links"><a href="${p.url}" target="_blank" rel="noopener">${esc(u.toSamm)} ↗</a></div>`;
   const dr=$('#drawer');dr.innerHTML=h;dr.dataset.k='p:'+pid;dr.classList.add('on');dr.scrollTop=0;
   $('#dx').onclick=()=>{dr.classList.remove('on');dr.dataset.k='';};
@@ -539,7 +540,7 @@ function openCell(k,toRh){
     h+=`<h3>${esc(u.stepDetail)}</h3><div class="box"><b>${esc(st.h)}</b><ul>${st.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
     h+=`<h3>${esc(d.kpis.h)}</h3><div class="box"><ul>${d.kpis.steps[si].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
     h+=`<h3>${esc(u.impl)}</h3><div class="box"><dl><dt>${esc(u.fn)}</dt><dd>${esc(b.fn)}</dd><dt>${esc(u.std)}</dt><dd>${esc(b.std)}</dd><dt>${esc(u.oss)}</dt><dd><i>${esc(b.oss)}</i></dd></dl></div>`;
-    if(rhOn){const mo=(Y.dd.more&&Y.dd.more[si]||[]),hl=c=>selP.size&&[...selP].some(p=>rx(p).test(c))?' class="mhl"':'';h+=`<h3 id="drh">${esc(u.rh)}</h3><div class="box"><dl>${Y.dd.hdr.slice(1).map((x,i)=>`<dt>${esc(x)}</dt><dd${hl(r[i+1])}>${linkify(r[i+1])}</dd>`).join('')}${mo.length?`<dt>${esc(D().moreH)}</dt>${mo.map(c=>`<dd${hl(c)}>${linkify(c)}</dd>`).join('')}`:''}</dl></div>`;}
+    if(rhOn){const mo=(Y.dd.more&&Y.dd.more[si]||[]),hl=c=>selP.size&&[...selP].some(p=>rx(p).test(c))?' class="mhl"':'';h+=`<h3 id="drh" class="rhh">${esc(u.rh)}</h3><div class="box rhb"><dl>${Y.dd.hdr.slice(1).map((x,i)=>`<dt>${esc(x)}</dt><dd${hl(r[i+1])}>${linkify(r[i+1])}</dd>`).join('')}${mo.length?`<dt>${esc(D().moreH)}</dt>${mo.map(c=>`<dd${hl(c)}>${linkify(c)}</dd>`).join('')}`:''}</dl></div>`;}
   }
   if(rhOn&&ps.length)h+=`<h3>${esc(u.prodsIn)}</h3><div class="chips">${ps.map(p=>{const L=(CFG.links[p]||[])[0];return L?`<a class="chip ${selP.has(p)?'on':''}" href="${L.url}" target="_blank" rel="noopener">${esc(prodLabel(p))} ↗</a>`:`<span class="chip ${selP.has(p)?'on':''}">${esc(prodLabel(p))}</span>`;}).join('')}</div>`;
   {const sr=[];for(const p of D().samm.practices)(p.scells||[]).forEach((cs,i)=>{if(cs.includes(k))sr.push([p,i]);});if(sr.length)h+=`<h3>OWASP SAMM Streams</h3><div class="box"><ul>${sr.map(([p,i])=>`<li><a href="${p.surl[i]}" target="_blank" rel="noopener">${esc(p.streams[i])} ↗</a> <small style="opacity:.7">${esc(p.name)}</small></li>`).join('')}</ul></div>`;}
